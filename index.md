@@ -21,7 +21,7 @@ Four companies other than us handle your data, and only these four.
 | **Groq** | Your recordings, your transcripts, and the titles of your tasks | Speech-to-text, and the models that turn speech into tasks and tasks into a day |
 | **Supabase** | Everything Magpie stores: your email, recordings, transcripts, tasks, projects, plans | The database, the file storage and the sign-in service behind the app |
 | **Brevo** | Your email address | Delivering your six-digit sign-in code |
-| **Apple** | That you signed in to Magpie, if you use Sign in with Apple | Confirming who you are, without a password |
+| **Apple** | That you signed in to Magpie, and later that you deleted your account, if you use Sign in with Apple | Confirming who you are without a password, then cancelling that connection when you leave |
 
 Brevo is the mail company that delivers the sign-in code, and it receives nothing but your
 email address — no recording, no transcript, no task. Brevo is French and handles that
@@ -29,8 +29,10 @@ address in the European Union.
 
 Apple is on the list in the opposite direction from the others: it does not receive
 anything Magpie holds. It confirms who you are and passes an address back. Apple learns
-that you have an account here, which it would learn anyway from the App Store. If you never
-tap Sign in with Apple, it is not involved at all.
+that you have an account here, which it would learn anyway from the App Store. The one
+thing that goes the other way is at the end — deleting your account sends Apple a signal to
+cancel the connection, and that signal contains nothing but a token Apple issued itself. If
+you never tap Sign in with Apple, it is not involved at all.
 
 There are no advertising networks, no analytics SDK and no crash reporter in this app —
 none is installed, so there is no usage telemetry for anyone to receive. Your data is not
@@ -116,6 +118,18 @@ keeps its own session and audit records, which include the IP address and the de
 user-agent of each sign-in. Magpie's own code never reads those; they are how the sign-in
 service works.
 
+If you sign in with Apple, Magpie also keeps one thing from Apple that is worth naming: a
+token whose only purpose is to let Magpie tell Apple to cancel the connection when you
+delete your account. It cannot read anything, it cannot sign anyone in, and Apple will not
+act on it without a key that is kept on the server and never sent to your phone. Magpie
+uses it exactly once, at deletion, and it is deleted along with everything else. If you sign
+in with Apple on more than one device, there may be one of these per device, and all of them
+go the same way.
+
+Beside it, Magpie keeps a count of the times it has asked Apple for that token — your
+account ID and a timestamp, nothing more. It exists so nobody can use the app to hammer
+Apple, and it is deleted with everything else too.
+
 **Your dumps.** For each dump: the path to the audio file, the transcript, the tasks the
 model proposed before you edited them, and which version of the prompt produced them.
 
@@ -175,9 +189,10 @@ attached to it: every dump, recording, transcript, task, project, plan and log l
 the account record itself. It is immediate and it cannot be undone. You do not have to
 email anyone and there is no waiting period.
 
-If you signed in with Apple, Apple keeps its own record that you once used it here, which
-is separate from anything Magpie holds. Remove it under iOS Settings → your name → Sign in
-with Apple.
+If you signed in with Apple, deleting your account also tells Apple to cancel the
+connection, so Magpie stops appearing under iOS Settings → your name → Sign in with Apple.
+Apple does not send back a confirmation that it worked, so if you want to be certain, that
+same screen is where you can check and remove it yourself.
 
 Deletion removes your data from Magpie's database and storage. It does not reach into Groq's
 abuse-investigation logs, if a request of yours happened to land in one; those age out on
