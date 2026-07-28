@@ -14,13 +14,23 @@ Magpie is run by Torus LLC. Privacy questions go to torusllcbiz@gmail.com.
 
 ## Who else is involved
 
-Three companies other than us handle your data, and only these three.
+Four companies other than us handle your data, and only these four.
 
 | Who | What they receive | Why |
 |---|---|---|
 | **Groq** | Your recordings, your transcripts, and the titles of your tasks | Speech-to-text, and the models that turn speech into tasks and tasks into a day |
 | **Supabase** | Everything Magpie stores: your email, recordings, transcripts, tasks, projects, plans | The database, the file storage and the sign-in service behind the app |
-| **Supabase's built-in email service** | Your email address | Delivering your six-digit sign-in code |
+| **Brevo** | Your email address | Delivering your six-digit sign-in code |
+| **Apple** | That you signed in to Magpie, if you use Sign in with Apple | Confirming who you are, without a password |
+
+Brevo is the mail company that delivers the sign-in code, and it receives nothing but your
+email address — no recording, no transcript, no task. Brevo is French and handles that
+address in the European Union.
+
+Apple is on the list in the opposite direction from the others: it does not receive
+anything Magpie holds. It confirms who you are and passes an address back. Apple learns
+that you have an account here, which it would learn anyway from the App Store. If you never
+tap Sign in with Apple, it is not involved at all.
 
 There are no advertising networks, no analytics SDK and no crash reporter in this app —
 none is installed, so there is no usage telemetry for anyone to receive. Your data is not
@@ -58,7 +68,9 @@ deferred and dropped over the last 14 days, and how much capacity you said you h
 - **Task notes are never sent to the planner.** Only titles and the labels listed above.
 - **Recordings are never sent to the planner.** Audio goes to the transcriber and nowhere
   else.
-- **Your email address is never sent to Groq.** It goes to the sign-in service only.
+- **Your email address is never sent to Groq.** It goes to the sign-in service, and to Brevo
+  so the code can reach your inbox — and if you sign in with Apple instead, not even to
+  Brevo. Nowhere else.
 - **Your internal IDs are never sent to Groq.** Tasks are relabelled `t1`, `t2`, `t3` for
   the model, and Magpie maps them back afterwards.
 
@@ -90,11 +102,19 @@ below for that.
 
 ## What Magpie stores
 
-**Your account.** Sign-in is by email: you enter an address, Magpie emails you a six-digit
-code, you type it back. There is no password. The sign-in service stores your email
-address and the times you signed in. It also keeps its own session and audit records,
-which include the IP address and the device user-agent of each sign-in. Magpie's own code
-never reads those; they are how the sign-in service works.
+**Your account.** There are two ways in and no password either way.
+
+The first is email: you enter an address, Magpie emails you a six-digit code, you type it
+back. The second, on iPhone only, is Sign in with Apple. Apple asks you to confirm, then
+hands Magpie a signed token and your email address — nothing else. Magpie does not ask
+Apple for your name, because it has nowhere to show one. If you choose **Hide My Email**,
+Apple gives Magpie a forwarding address ending `@privaterelay.appleid.com`, and that
+relay address is the only one Magpie ever holds; your real address stays with Apple.
+
+Either way, the sign-in service stores the address and the times you signed in. It also
+keeps its own session and audit records, which include the IP address and the device
+user-agent of each sign-in. Magpie's own code never reads those; they are how the sign-in
+service works.
 
 **Your dumps.** For each dump: the path to the audio file, the transcript, the tasks the
 model proposed before you edited them, and which version of the prompt produced them.
@@ -154,6 +174,10 @@ added from a dump stay either way — they are yours now, not the dump's.
 attached to it: every dump, recording, transcript, task, project, plan and log line, plus
 the account record itself. It is immediate and it cannot be undone. You do not have to
 email anyone and there is no waiting period.
+
+If you signed in with Apple, Apple keeps its own record that you once used it here, which
+is separate from anything Magpie holds. Remove it under iOS Settings → your name → Sign in
+with Apple.
 
 Deletion removes your data from Magpie's database and storage. It does not reach into Groq's
 abuse-investigation logs, if a request of yours happened to land in one; those age out on
