@@ -2,234 +2,299 @@
 layout: default
 ---
 
-# Privacy policy for Magpie
+# Privacy Policy for Magpie
 
-**Effective 27 July 2026.**
+**Effective 29 July 2026.**
 
-Magpie records what you say, turns it into tasks, and ranks those tasks into a day. Doing
-that means your voice leaves your phone. This page says exactly what leaves, who receives
-it, how long it is kept, and how you get rid of it.
+Magpie is provided by Torus LLC ("Torus", "we", "us"). Magpie records what you say, turns it
+into individual tasks, and ranks those tasks into a day's plan. Doing that requires sending
+your words off your device.
 
-Magpie is run by Torus LLC. Privacy questions go to torusllcbiz@gmail.com.
+This policy states what information Magpie collects, what leaves your device and who
+receives it, how long it is kept, and how you can review or delete it. It covers the Magpie
+iOS application and the Magpie web application, and nothing else.
 
-## Who else is involved
+Privacy enquiries: **torusllcbiz@gmail.com**
 
-Four companies other than us handle your data, and only these four.
+## 1. Terms used in this policy
 
-| Who | What they receive | Why |
+**Capture.** One recording, or one block of typed text, that you submit to be turned into
+tasks — together with its transcript and the list of tasks proposed from it.
+
+**Task.** A single thing to do, held under a title in your own wording.
+
+**Project.** A grouping of related tasks.
+
+**Plan.** The ranked, time-budgeted list of tasks Magpie produces for a chosen day.
+
+**AI processing.** The three operations that require an outside provider: converting a
+recording to text, extracting tasks from that text, and ranking tasks into a plan.
+
+## 2. Information we collect
+
+### 2.1 Account information
+
+Magpie offers two sign-in methods and uses no passwords.
+
+**Email.** You enter an email address, Magpie emails a six-digit code, and you enter the
+code. We hold the address and the dates and times of your sign-ins.
+
+**Sign in with Apple** (iPhone only). Apple confirms your identity and returns a signed
+token and an email address. Magpie does not request your name. If you select **Hide My
+Email**, Apple supplies a forwarding address ending `@privaterelay.appleid.com`; that relay
+address is the only address we hold, and your real address remains with Apple.
+
+Our authentication provider additionally maintains its own session and audit records, which
+include the IP address and browser or device user-agent of each sign-in. Magpie's
+application code does not read those records; they are a function of the authentication
+service.
+
+If you use Sign in with Apple, we also store one token issued by Apple whose sole purpose is
+to instruct Apple to revoke the connection when you delete your account. That token cannot
+read information, cannot authenticate anyone, and cannot be used without a signing key held
+on our server and never transmitted to your device. It is used once, at deletion, and is
+deleted with the rest of your data. Signing in with Apple on more than one device may
+produce one such token per device; all are deleted together.
+
+Alongside it we keep a count of the times Magpie has requested such a token from Apple —
+your account identifier and a timestamp, nothing further. Its purpose is rate limiting, and
+it is deleted with the rest of your data.
+
+### 2.2 Captures
+
+For each capture we store the storage path of the audio file (if you recorded rather than
+typed), the transcript, the list of tasks the model proposed before you edited it, and an
+identifier for the version of the instructions that produced that list.
+
+### 2.3 Tasks, projects and plans
+
+**Tasks.** Title, your original wording of the title, notes, status, your time estimate,
+energy and urgency labels, any hard deadline, the number of times you have deferred the
+task, the project and the capture it came from, and the date you completed it.
+
+**Projects.** Title, description, status, target date, and the date work last moved into it.
+
+**Plans.** For each day: the date, the capacity you selected, the written rationale returned
+for the day, the ranked tasks, the action you took on each, and any callouts raised about a
+task.
+
+### 2.4 Settings
+
+Two preferences: whether Magpie may offer to break a large task into steps, and whether you
+have consented to AI processing. The consent preference is stored as the date and time you
+gave consent, or as no value at all if you have not consented or have since withdrawn.
+
+### 2.5 Service logs
+
+We log each AI processing call: which operation ran, the provider and model used, the
+instruction version, token counts, duration, cost, and whether it succeeded. The purpose is
+cost and reliability monitoring.
+
+These logs contain no task text, with one exception. When a call fails, the provider's error
+response is logged with it, truncated to the first 300 characters. Providers commonly quote
+part of the request back in an error response, so this field can contain a fragment of a
+transcript.
+
+### 2.6 Information held on your device
+
+Magpie stores your sign-in session on your device. While a recording is being uploaded, it
+also stores the audio file and a reference to the capture it belongs to; that file is
+deleted from the device once the resulting tasks are returned. Signing out clears the
+session.
+
+### 2.7 Information we do not collect
+
+Magpie contains no advertising network, no analytics software development kit and no crash
+reporting service. None is installed, so no usage telemetry exists to be collected or
+disclosed. We do not collect precise location, contacts, photos, health data, or any
+identifier used for advertising or tracking.
+
+## 3. How we use information
+
+We use the information described above only to:
+
+- operate the features you invoke — transcribing a capture, extracting tasks from it, and
+  producing a plan for a day;
+- store your tasks, projects and plans so they are available when you return;
+- deliver sign-in codes and maintain your session;
+- monitor the cost and reliability of AI processing; and
+- respond to enquiries you send us.
+
+We do not use your information to build advertising profiles, and we do not use your
+captures, tasks or plans to train any model of our own. We hold no model of our own.
+
+## 4. Disclosure to service providers
+
+Four companies other than Torus process your information, and only these four.
+
+| Provider | Information received | Purpose |
 |---|---|---|
-| **Groq** | Your recordings, your transcripts, and the titles of your tasks | Speech-to-text, and the models that turn speech into tasks and tasks into a day |
-| **Supabase** | Everything Magpie stores: your email, recordings, transcripts, tasks, projects, plans | The database, the file storage and the sign-in service behind the app |
-| **Brevo** | Your email address | Delivering your six-digit sign-in code |
-| **Apple** | That you signed in to Magpie, and later that you deleted your account, if you use Sign in with Apple | Confirming who you are without a password, then cancelling that connection when you leave |
+| **Groq, Inc.** | Recordings, transcripts, task titles and the labels listed in section 4.1 | Speech-to-text; extraction of tasks; ranking of tasks into a plan |
+| **Supabase, Inc.** | All information Magpie stores: email address, recordings, transcripts, tasks, projects, plans, settings and logs | Database, file storage and authentication |
+| **Brevo (Sendinblue SAS)** | Email address only | Delivery of six-digit sign-in codes |
+| **Apple, Inc.** | Confirmation that you signed in to Magpie, and later that you deleted your account, if you use Sign in with Apple | Passwordless identity verification, and revocation of that connection on deletion |
 
-Brevo is the mail company that delivers the sign-in code, and it receives nothing but your
-email address — no recording, no transcript, no task. Brevo is French and handles that
-address in the European Union.
+We do not sell your personal information, we do not rent it, and we do not share it with any
+party outside this table. We do not disclose it for cross-context behavioural advertising.
+We may disclose information where we are legally required to do so.
 
-Apple is on the list in the opposite direction from the others: it does not receive
-anything Magpie holds. It confirms who you are and passes an address back. Apple learns
-that you have an account here, which it would learn anyway from the App Store. The one
-thing that goes the other way is at the end — deleting your account sends Apple a signal to
-cancel the connection, and that signal contains nothing but a token Apple issued itself. If
-you never tap Sign in with Apple, it is not involved at all.
+### 4.1 What is sent to Groq, and when
 
-There are no advertising networks, no analytics SDK and no crash reporter in this app —
-none is installed, so there is no usage telemetry for anyone to receive. Your data is not
-sold, not rented, and not shared with anyone outside that table.
+**Transcription.** When you record, the audio file is first uploaded to private storage
+under a folder named with your account identifier, readable only by your account. The audio
+file is then sent in full to Groq's speech-to-text endpoint, using the model
+`whisper-large-v3-turbo`. Nothing accompanies it. Magpie does not declare a language, as an
+incorrect guess would corrupt the transcript.
 
-## What leaves your phone
+**Task extraction.** The transcript is sent to Groq's `openai/gpt-oss-120b` model, together
+with the titles of your active projects and the current date, so that a task can be filed
+under a project you already have. What is returned is a proposed list of tasks, which you
+review and may edit before any task is saved.
 
-Three things go out, in this order, each time you record a dump.
+Typing a capture instead of recording it omits the two steps above that involve audio. Task
+extraction is identical.
 
-**1. The recording, to storage.** The audio file is uploaded to a private Supabase Storage
-bucket under a folder named with your account ID. Only your account can read that folder;
-signed-out visitors cannot reach it at all.
+**Planning a day.** When you request a plan, Magpie sends Groq, for up to 200 of your open
+tasks: the task title, your time estimate, the energy and urgency labels, any hard deadline,
+the number of times you have deferred it, whether it appears to be a project rather than a
+task, the title of the project it belongs to, and how long that project has been untouched.
+It also sends counts of the tasks you planned, completed, deferred and dropped over the
+preceding 14 days, and the capacity you selected for the day.
 
-**2. The recording, to Groq, for transcription.** The whole audio file is sent to Groq's
-speech-to-text endpoint, using the model `whisper-large-v3-turbo`. Nothing else goes with
-it. Magpie does not tell the transcriber what language you speak, because guessing wrong
-would mangle the dump.
+### 4.2 What is never sent to Groq
 
-**3. The transcript, to Groq, for parsing.** Your transcript is sent to Groq's
-`openai/gpt-oss-120b` model, along with the titles of your active projects and today's
-date, so the model can file a task under a project you already have. What comes back is a
-proposed list of tasks, which you review and edit before anything is saved as a task.
+- **Task notes.** Only titles and the labels listed in section 4.1 are sent to the planner.
+- **Recordings, for any purpose other than transcription.** Audio is sent to the
+  speech-to-text endpoint and nowhere else.
+- **Your email address.** It is sent to the authentication service, and to Brevo so that a
+  sign-in code can reach you. If you use Sign in with Apple it is not sent to Brevo either.
+- **Your internal identifiers.** Tasks are relabelled `t1`, `t2`, `t3` before being sent,
+  and Magpie maps them back afterwards.
 
-Typing a dump instead of speaking it skips steps 1 and 2. Step 3 is the same.
+### 4.3 Groq's retention of what it receives
 
-**Planning your day sends a fourth thing.** When you ask Magpie to plan a day, it sends
-Groq, for up to 200 of your open tasks: the task title, your time estimate, its energy and
-urgency labels, any hard deadline, how many times you have put it off, whether it looks
-like a project rather than a task, the title of the project it belongs to, and how long
-that project has sat untouched. It also sends how many tasks you planned, finished,
-deferred and dropped over the last 14 days, and how much capacity you said you have today.
+Groq's published position is that it does not retain inference requests by default, and that
+it may temporarily log inputs and outputs while investigating suspected abuse, retaining
+those logs for up to 30 days. That is Groq's policy rather than ours and is subject to change
+by Groq; it is published at <https://console.groq.com/docs/your-data>.
 
-### What is never sent
+### 4.4 Brevo and Apple
 
-- **Task notes are never sent to the planner.** Only titles and the labels listed above.
-- **Recordings are never sent to the planner.** Audio goes to the transcriber and nowhere
-  else.
-- **Your email address is never sent to Groq.** It goes to the sign-in service, and to Brevo
-  so the code can reach your inbox — and if you sign in with Apple instead, not even to
-  Brevo. Nowhere else.
-- **Your internal IDs are never sent to Groq.** Tasks are relabelled `t1`, `t2`, `t3` for
-  the model, and Magpie maps them back afterwards.
+Brevo receives your email address and nothing else — no recording, no transcript, no task.
+Brevo is established in France and processes that address in the European Union.
 
-### What Groq does with it
+Apple's role runs in the opposite direction from the other providers: it receives nothing
+that Magpie holds. It verifies your identity and returns an email address. Apple learns that
+you have a Magpie account, which it would learn from the App Store in any event. The only
+information passing the other way is at the end of the relationship: deleting your account
+sends Apple an instruction to revoke the connection, and that instruction contains nothing
+but a token Apple itself issued. If you do not use Sign in with Apple, Apple is not involved.
 
-Groq's published position is that it does not retain inference requests by default, and
-that it may temporarily log inputs and outputs when investigating suspected abuse, keeping
-those logs for up to 30 days. That is their policy, not ours, and it can change: read it
-at <https://console.groq.com/docs/your-data>.
+## 5. Consent, and withdrawing it
 
-## Your permission, and taking it back
+Two permissions are required, and each may be withdrawn independently.
 
-Two separate permissions, both yours to withdraw.
+**Microphone access.** iOS requests this before Magpie can record, and states the purpose:
+*"Magpie records your voice so it can turn what you say into tasks. Audio is uploaded for
+transcription and nothing else."* You may revoke it in iOS Settings at any time. Without it,
+Magpie presents a text field in place of a record button.
 
-**The microphone.** iOS asks before Magpie can record, and the prompt says what the audio is
-for: *"Magpie records your voice so it can turn what you say into tasks. Audio is uploaded
-for transcription and nothing else."* You can revoke it in iOS Settings at any time.
-Without it, Magpie shows a text field instead of a record button.
+**AI processing.** Before anything you have said or typed leaves your device for AI
+processing, Magpie asks you to consent to that specifically, and names Groq as the provider
+at the point of asking. You may withdraw that consent in Magpie's settings.
 
-**Sending your words to Groq.** Before the first dump leaves your phone, Magpie asks you to
-agree to that specifically, naming Groq. You can withdraw that agreement in the app's
-settings. With it withdrawn, nothing goes to Groq: recording is off, dumps are not parsed,
-and days are not planned. Magpie still works — you add and edit tasks by hand, and you work
-from your Inbox, which lists every open task and lets you search and filter it. Every AI
-feature in this app has a manual equivalent, by design.
+With consent withdrawn, nothing is sent to Groq: recording is disabled, captures are not
+processed, and plans are not generated. Magpie remains functional — you add and edit tasks
+by hand and work from your Inbox, which lists every open task and can be searched and
+filtered. Every AI feature in Magpie has a manual equivalent, by design.
 
-Revoking either permission does not delete what was already sent. Use the deletion steps
-below for that.
+Withdrawing either permission does not delete information already sent. Section 7 covers
+deletion.
 
-## What Magpie stores
+## 6. Retention
 
-**Your account.** There are two ways in and no password either way.
+Your captures, tasks, projects and plans are retained until you delete them. Nothing expires
+automatically and nothing is deleted on a schedule. Historical records are what allow Magpie
+to show you that a task has been deferred repeatedly over a long period, which is a feature
+of the product.
 
-The first is email: you enter an address, Magpie emails you a six-digit code, you type it
-back. The second, on iPhone only, is Sign in with Apple. Apple asks you to confirm, then
-hands Magpie a signed token and your email address — nothing else. Magpie does not ask
-Apple for your name, because it has nowhere to show one. If you choose **Hide My Email**,
-Apple gives Magpie a forwarding address ending `@privaterelay.appleid.com`, and that
-relay address is the only one Magpie ever holds; your real address stays with Apple.
+Audio recordings are retained on the same basis. Transcription does not consume the file; it
+remains in storage until you delete the capture or your account.
 
-Either way, the sign-in service stores the address and the times you signed in. It also
-keeps its own session and audit records, which include the IP address and the device
-user-agent of each sign-in. Magpie's own code never reads those; they are how the sign-in
-service works.
+Service logs (section 2.5) are retained for the life of the account and are deleted with it.
 
-If you sign in with Apple, Magpie also keeps one thing from Apple that is worth naming: a
-token whose only purpose is to let Magpie tell Apple to cancel the connection when you
-delete your account. It cannot read anything, it cannot sign anyone in, and Apple will not
-act on it without a key that is kept on the server and never sent to your phone. Magpie
-uses it exactly once, at deletion, and it is deleted along with everything else. If you sign
-in with Apple on more than one device, there may be one of these per device, and all of them
-go the same way.
+## 7. Deletion, and your choices
 
-Beside it, Magpie keeps a count of the times it has asked Apple for that token — your
-account ID and a timestamp, nothing more. It exists so nobody can use the app to hammer
-Apple, and it is deleted with everything else too.
+**A task or a project.** Open it and delete it. It is removed from the database immediately.
+Deleting a project does not delete its tasks; those tasks become unfiled.
 
-**Your dumps.** For each dump: the path to the audio file, the transcript, the tasks the
-model proposed before you edited them, and which version of the prompt produced them.
+**A capture.** The review screen that opens after you submit a capture carries a **Delete
+and start over** button, available whether the capture succeeded or not. It removes the
+recording, the transcript and the proposed tasks permanently. That screen closes once you add
+the tasks and does not reopen, so a capture you have already filed is deleted when your
+account is deleted rather than on its own. Tasks you added from a capture are unaffected
+either way; they are yours independently of the capture.
 
-**Your tasks.** Title, your original wording of the title, notes, status, time estimate,
-energy, urgency, any hard deadline, how many times you deferred it, which project and
-which dump it came from, and when you finished it.
+**Your entire account.** Settings → **Delete account** → **Delete everything**. This deletes
+your account and everything attached to it: every capture, recording, transcript, task,
+project, plan, setting and log entry, together with the account record itself. It takes
+effect immediately and cannot be reversed. No email to us is required and there is no
+waiting period.
 
-**Your projects.** Title, description, status, target date, and when work last moved into
-it.
+If you used Sign in with Apple, deleting your account also instructs Apple to revoke the
+connection, so that Magpie no longer appears under iOS Settings → your name → Sign in with
+Apple. Apple does not return a confirmation, so if you wish to be certain, that same iOS
+screen allows you to check and remove it yourself.
 
-**Your plans.** For each day: the date, the capacity you chose, the model's written
-rationale for the day as a whole, the ranked tasks, what you did with each one, and any
-callouts the planner raised about a task.
+Deletion removes your information from Magpie's database and storage. It does not reach
+Groq's abuse-investigation logs, should a request of yours have been captured in one; those
+expire on Groq's own 30-day schedule (section 4.3).
 
-**Your settings.** Two switches controlling whether Magpie may offer to break a large task
-down, and the moment you agreed to send your words to Groq — or nothing at all there, if
-you never agreed or have since withdrawn.
+## 8. Security
 
-**A log of every AI call.** Which function ran, which provider and model, the prompt
-version, token counts, how long it took, what it cost, and whether it succeeded. This
-exists so the cost of running the app is visible. It holds no task text — with one
-exception: when a call fails, the provider's error response is logged with it, cut to the
-first 300 characters. Providers often quote the request back in an error, so that one field
-can contain a fragment of a transcript.
+All traffic between the application and our servers uses HTTPS. Provider API keys are held
+on the server and are not included in the application you download. The audio storage bucket
+is private and readable only by the account that owns the folder within it. Every database
+table is subject to a row-level access rule, written in the same database migration that
+created the table, tying each row to the account that owns it, so that one account cannot
+read another's rows even by querying the database directly.
 
-Everything above is stored in a database hosted by Supabase in central Canada (the
-`ca-central-1` region). Every table is protected by a row-level rule that ties each row to
-the account that owns it, so one account cannot read another's rows even if it asks the
-database directly.
+No security measure is absolute. If you identify a vulnerability, please report it to
+torusllcbiz@gmail.com, which is the fastest route to us.
 
-**On the phone itself,** Magpie keeps your sign-in session, and — while a recording is on its
-way to the server — the audio file and a note of which dump it belongs to. That file is
-deleted from the phone as soon as the tasks come back. Signing out clears the session.
+## 9. Where information is held
 
-## How long it is kept
+Magpie's database and file storage are hosted by Supabase in central Canada (the
+`ca-central-1` region). Groq processes requests in the United States. Brevo processes email
+addresses in the European Union. If you use Magpie from outside those regions, your
+information is transferred to and processed in them.
 
-Your dumps, tasks, projects and plans are kept until you delete them. Nothing expires on
-its own and nothing is deleted on a schedule. That is deliberate: a dump from March is how
-you find out you have been putting the same thing off since March.
+## 10. Children
 
-The audio recording is kept too. Transcription does not consume it — the file stays in
-storage until you delete the dump or your account.
-
-## Deleting your data
-
-**A task or a project:** open it and delete it. It is gone from the database immediately.
-Deleting a project does not delete its tasks; they become unfiled.
-
-**A dump:** the review screen that opens after you dump has a "Delete this dump" button,
-offered whether the dump worked or not. It removes the recording, the transcript and the
-proposed tasks, for good. That screen closes once you add the tasks and does not reopen, so
-a dump you have already filed goes when your account does rather than on its own. Tasks you
-added from a dump stay either way — they are yours now, not the dump's.
-
-**Your whole account:** Settings → Delete account. This deletes your account and everything
-attached to it: every dump, recording, transcript, task, project, plan and log line, plus
-the account record itself. It is immediate and it cannot be undone. You do not have to
-email anyone and there is no waiting period.
-
-If you signed in with Apple, deleting your account also tells Apple to cancel the
-connection, so Magpie stops appearing under iOS Settings → your name → Sign in with Apple.
-Apple does not send back a confirmation that it worked, so if you want to be certain, that
-same screen is where you can check and remove it yourself.
-
-Deletion removes your data from Magpie's database and storage. It does not reach into Groq's
-abuse-investigation logs, if a request of yours happened to land in one; those age out on
-Groq's own 30-day schedule.
-
-## Security
-
-Everything the app sends travels over HTTPS. The provider API keys live on the server and
-are never included in the app you download. The audio bucket is private and readable only
-by the account that owns the folder. Every database table is protected by a row-level rule
-written in the same migration that created the table.
-
-No system is perfect, and this one is run by an individual, not a security team. If you
-find a problem, torusllcbiz@gmail.com is the fastest way to reach us.
-
-## Children
-
-Magpie is not directed at children and is not designed for them. We do not knowingly collect
-data from anyone under 13. If you believe a child has an account, email
+Magpie is not directed to children and is not designed for them. We do not knowingly collect
+information from anyone under 13. If you believe a child has created an account, email
 torusllcbiz@gmail.com and we will delete it.
 
-## Your rights
+## 11. Your rights
 
-Depending on where you live, you may have the right to see your data, correct it, export
-it, or have it erased. Magpie already gives you all of that in the app: everything stored
-about you is visible on the screen it belongs to, editable there, and deletable there. For
-anything the app does not cover — an export in a particular format, a question about what
-a specific record contains — email torusllcbiz@gmail.com and you will get an answer within
-30 days.
+Depending on where you live, you may have the right to access the personal information we
+hold about you, to correct it, to obtain a copy of it, to have it deleted, and not to be
+discriminated against for exercising any of those rights.
 
-## Changes to this policy
+Magpie provides all of that within the application: everything stored about you is visible
+on the screen it belongs to, editable there, and deletable there, and section 7 describes
+deletion of your account in full. For anything the application does not cover — an export in
+a particular format, or a question about the contents of a specific record — email
+torusllcbiz@gmail.com and you will receive a response within 30 days.
 
-If what Magpie sends, or who it sends it to, ever changes, this page changes first and the
-effective date at the top moves. Material changes — a new provider, a new category of data
-leaving your phone — will be announced in the app before they take effect, not published
-quietly here.
+## 12. Changes to this policy
 
-## Contact
+If what Magpie sends, or who receives it, changes, this page is updated before the change
+takes effect and the effective date above is revised. Material changes — a new provider, or a
+new category of information leaving your device — will be announced in the application before
+they take effect rather than published quietly here.
 
+## 13. Contact
+
+Torus LLC
 torusllcbiz@gmail.com

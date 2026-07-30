@@ -2,7 +2,7 @@
 
 The published privacy policy for **Magpie**, an iOS app by Torus LLC.
 
-It lives at <https://akeldgord.github.io/magpie-privacy/> and is served by GitHub Pages from
+It lives at <https://torusllc.github.io/magpie-privacy/> and is served by GitHub Pages from
 `index.md` on `main`. That URL is the one filed with App Store Connect, so it has to keep
 resolving for as long as the app is on the store: do not rename this repo, do not make it
 private, do not delete `index.md`.
