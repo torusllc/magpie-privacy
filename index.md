@@ -80,8 +80,9 @@ task.
 
 ### 2.4 Settings
 
-Two preferences: whether Magpie may offer to break a large task into steps, and whether you
-have consented to AI processing. The consent preference is stored as the date and time you
+Three preferences: whether Magpie may offer to break a large task into steps, whether Magpie
+may split a large task into steps on its own, and whether you have consented to AI
+processing. The consent preference is stored as the date and time you
 gave consent — the moment your account was created, or a later moment if you withdrew consent
 and then gave it again — or as no value at all if you have withdrawn it.
 
@@ -94,7 +95,7 @@ cost and reliability monitoring.
 These logs contain no task text, with one exception. When a call fails, the provider's error
 response is logged with it, truncated to the first 300 characters. Providers commonly quote
 part of the request back in an error response, so this field can contain a fragment of a
-transcript.
+transcript, or of the tasks proposed from it.
 
 ### 2.6 Information held on your device
 
@@ -109,6 +110,12 @@ Magpie contains no advertising network, no analytics software development kit an
 reporting service. None is installed, so no usage telemetry exists to be collected or
 disclosed. We do not collect precise location, contacts, photos, health data, or any
 identifier used for advertising or tracking.
+
+Magpie does not track you across other websites or applications, and no other party collects
+information about your activity across other websites or applications through Magpie. Because
+Magpie collects no such information, browser Do Not Track and Global Privacy Control signals
+have nothing in Magpie to act upon; we honour them by not collecting the information in the
+first place.
 
 ## 3. How we use information
 
@@ -144,7 +151,8 @@ We may disclose information where we are legally required to do so.
 **Transcription.** When you record, the audio file is first uploaded to private storage
 under a folder named with your account identifier, readable only by your account. The audio
 file is then sent in full to Groq's speech-to-text endpoint, using the model
-`whisper-large-v3-turbo`. Nothing accompanies it. Magpie does not declare a language, as an
+`whisper-large-v3-turbo`. Only the file itself and the identifier of the capture it belongs
+to accompany it — no name, no email address, no location. Magpie does not declare a language, as an
 incorrect guess would corrupt the transcript.
 
 **Task extraction.** The transcript is sent to Groq's `openai/gpt-oss-120b` model, together
@@ -181,7 +189,8 @@ by Groq; it is published at <https://console.groq.com/docs/your-data>.
 
 ### 4.4 Brevo and Apple
 
-Brevo receives your email address and nothing else — no recording, no transcript, no task.
+Brevo receives your email address and the sign-in code addressed to you, and nothing else —
+no recording, no transcript, no task.
 Brevo is established in France and processes that address in the European Union.
 
 Apple's role runs in the opposite direction from the other providers: it receives nothing
@@ -265,8 +274,11 @@ All traffic between the application and our servers uses HTTPS. Provider API key
 on the server and are not included in the application you download. The audio storage bucket
 is private and readable only by the account that owns the folder within it. Every database
 table is subject to a row-level access rule, written in the same database migration that
-created the table, tying each row to the account that owns it, so that one account cannot
-read another's rows even by querying the database directly.
+created the table, so that no table can be read without one. The tables holding records you
+create tie each row to the account that owns it, so that one account cannot read another's
+rows even by querying the database directly. The two tables described in section 2.1 that
+record Apple sign-in linking are stricter still: they carry an access rule that permits no
+reading at all from the application, and are reachable only by our servers.
 
 No security measure is absolute. If you identify a vulnerability, please report it to
 torusllcbiz@gmail.com, which is the fastest route to us.
@@ -290,11 +302,15 @@ Depending on where you live, you may have the right to access the personal infor
 hold about you, to correct it, to obtain a copy of it, to have it deleted, and not to be
 discriminated against for exercising any of those rights.
 
-Magpie provides all of that within the application: everything stored about you is visible
-on the screen it belongs to, editable there, and deletable there, and section 7 describes
-deletion of your account in full. For anything the application does not cover — an export in
-a particular format, or a question about the contents of a specific record — email
-torusllcbiz@gmail.com and you will receive a response within 30 days.
+Magpie provides most of that within the application. Everything you create — your captures,
+tasks, projects and plans — is visible on the screen it belongs to, editable there and
+deletable there, except a capture you have already filed, which section 7 explains. Section 7
+describes deletion of your account in full.
+
+Two kinds of record are not shown on any screen: the AI processing logs described in section
+2.5, and the Apple sign-in linking records described in section 2.1. For a copy of either, for
+an export in a particular format, or for a question about the contents of a specific record,
+email torusllcbiz@gmail.com and you will receive a response within 30 days.
 
 ## 12. Changes to this policy
 
