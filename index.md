@@ -200,10 +200,10 @@ Two permissions are required, and each may be withdrawn independently.
 transcription and nothing else."* You may revoke it in iOS Settings at any time. Without it,
 Magpie presents a text field in place of a record button.
 
-**AI processing.** The sign-in screen states, above the button that creates your account,
-that what you record and the tasks made from it are sent to an outside AI provider, and links
-to this policy, which names that provider in section 4. Creating an account is your agreement
-to that, and AI processing is switched on from the start.
+**AI processing.** The sign-in screen states, above both sign-in buttons, that what you record
+and the tasks made from it are sent to an outside AI provider, and links to this policy, which
+names that provider in section 4. Creating an account is your agreement to that, and AI
+processing is switched on from the start.
 
 You may withdraw that consent at any time in Magpie's settings, under "Send my words to the
 AI". If you withdraw it and later press the record button, Magpie asks you to agree again,
@@ -252,9 +252,12 @@ connection, so that Magpie no longer appears under iOS Settings → your name �
 Apple. Apple does not return a confirmation, so if you wish to be certain, that same iOS
 screen allows you to check and remove it yourself.
 
-Deletion removes your information from Magpie's database and storage. It does not reach
-Groq's abuse-investigation logs, should a request of yours have been captured in one; those
-expire on Groq's own 30-day schedule (section 4.3).
+Two things are outside its reach. Deletion does not reach Groq's abuse-investigation logs,
+should a request of yours have been captured in one; those expire on Groq's own 30-day
+schedule (section 4.3). Nor does it reach the sign-in records held by the authentication
+service itself (section 2.1) — the timestamps, IP addresses and browser or device
+descriptions of sign-in attempts — which are retained on that service's own schedule. Those
+records contain nothing you recorded, typed or planned.
 
 ## 8. Security
 
