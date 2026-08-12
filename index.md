@@ -209,14 +209,19 @@ Two permissions are required, and each may be withdrawn independently.
 transcription and nothing else."* You may revoke it in iOS Settings at any time. Without it,
 Magpie presents a text field in place of a record button.
 
-**AI processing.** The sign-in screen states, above both sign-in buttons, that what you record
-and the tasks made from it are sent to an outside AI provider, and links to this policy, which
-names that provider in section 4. Creating an account is your agreement to that, and AI
-processing is switched on from the start.
+**AI processing.** The sign-in screen carries a checkbox, above both sign-in buttons, reading
+"Send what I record, and the tasks Magpie makes from it, to an outside AI provider, so they can
+be turned into a list." Beside it is a link to this policy, which names that provider in
+section 4. The box is empty when the screen opens, and ticking it is optional — you can create
+an account either way, and Magpie works either way.
 
-You may withdraw that consent at any time in Magpie's settings, under "Send my words to the
-AI". If you withdraw it and later press the record button, Magpie asks you to agree again,
-naming Groq at that point, rather than switching it back on for you.
+If you sign in without ticking it, nothing is sent to an AI provider. The first time you press
+the record button, Magpie asks you then, naming Groq at that point. Nothing leaves your device
+until you have agreed at one of those two moments.
+
+You may withdraw your agreement at any time in Magpie's settings, under "Send my words to the
+AI". If you withdraw it and later press the record button, Magpie asks you again rather than
+switching it back on for you.
 
 With consent withdrawn, nothing is sent to Groq: recording is disabled, captures are not
 processed, and plans are not generated. Magpie remains functional — you add and edit tasks
